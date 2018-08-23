@@ -1,0 +1,158 @@
+<template>
+  <div class="controls-container">
+    <div class="controls">
+      <button class="move up" @click="goUp"><span class="arrow"></span></button>
+      <button class="move right" @click="goRight"><span class="arrow"></span></button>
+      <button class="move down" @click="goDown"><span class="arrow"></span></button>
+      <button class="move left" @click="goLeft"><span class="arrow"></span></button>
+    </div>
+  </div>
+</template>
+
+<script>
+import { db } from '../firebase'
+
+export default {
+  name: 'Controls',
+  firestore: function() {
+    return {
+        game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
+        moves: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves'),
+    }
+  },
+  methods:{
+    moveTransaction(moveX, moveY) {
+      const moveRef = this.$firestore.moves.doc()
+
+      db.runTransaction(transaction => {
+        return transaction.get(this.$firestore.game).then(res => {
+          if(!res.exists) {
+            throw 'Doc does not exist!'
+          }
+
+          const newXPosition = res.data().positionX + moveX
+          const newYPosition = res.data().positionY + moveY
+
+          transaction.update(this.$firestore.game, {
+            positionX: newXPosition,
+            positionY: newYPosition,
+          })
+          transaction.set(moveRef, {
+            move: {
+              moveX,
+              moveY,
+            },
+            user: 'user1',
+          })
+          navigator.vibrate(100);
+        })
+        .catch(function(error) {
+          // eslint-disable-next-line
+          console.log("Transaction failed: ", error);
+        });
+      })
+    },
+    goLeft() {
+      this.moveTransaction(-1, 0)
+    },
+    goRight() {
+      this.moveTransaction(1, 0)
+    },
+    goUp() {
+      this.moveTransaction(0, 1)
+    },
+    goDown() {
+      this.moveTransaction(0, -1)
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+  .controls-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .controls {
+    --content-width: 40vw;
+    --gutter: 10px;
+    --columns: 3;
+    
+    --row-size: calc(
+      ( var(--content-width) - (var(--gutter) * (var(--columns) - 1))
+      ) / var(--columns)
+    );
+    
+    display: grid;
+
+    width: 100%;
+    max-width: var(--content-width);
+    
+    grid-template-columns: repeat(var(--columns), 1fr);
+    grid-auto-rows: var(--row-size);
+
+    grid-column-gap: var(--gutter);
+    grid-row-gap: var(--gutter);
+  }
+
+  .move {
+    background: teal;
+    border: none;
+    display: flex;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+
+    .arrow {
+      width: 0;
+      height: 0;
+      padding-bottom: 25%;
+      padding-left: 25%;
+      background: white;
+      position: relative;
+      display: block;
+      transform: rotate(45deg);
+
+      &:after {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        top: 25%;
+        left: 25%;
+        position: absolute;
+        background: teal;
+      }
+    }
+    &.up {
+      grid-column-start: 2;
+      grid-row-start: 1;
+    }
+    &.down {
+      grid-column-start: 2;
+      grid-row-start: 3;
+
+      .arrow {
+        transform: rotate(225deg);
+      }
+    }
+    &.left {
+      grid-column-start: 1;
+      grid-row-start: 2;
+
+      .arrow {
+        transform: rotate(-45deg);
+      }
+    }
+    &.right {
+      grid-column-start: 3;
+      grid-row-start: 2;
+
+      .arrow {
+        transform: rotate(135deg);
+      }
+    }
+  }
+</style>
+
