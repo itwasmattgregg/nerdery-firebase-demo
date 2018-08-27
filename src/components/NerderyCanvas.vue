@@ -34,6 +34,7 @@ export default {
     // Resize the canvas to fit its parent's width.
     this.$refs['nerdery-canvas'].width = this.$refs['nerdery-canvas'].parentElement.clientWidth
     this.$refs['nerdery-canvas'].height = this.$refs['nerdery-canvas'].parentElement.clientHeight
+    
   }
 }
 </script>

@@ -17,12 +17,13 @@ export default {
   firestore: function() {
     return {
         game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
-        moves: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves'),
     }
   },
   methods:{
     moveTransaction(moveX, moveY) {
-      const moveRef = this.$firestore.moves.doc()
+      // const moveRef = this.$firestore.moves.doc()
+      const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
+      
 
       db.runTransaction(transaction => {
         return transaction.get(this.$firestore.game).then(res => {
@@ -44,7 +45,7 @@ export default {
             },
             user: 'user1',
           })
-          navigator.vibrate(100);
+          navigator.vibrate(50);
         })
         .catch(function(error) {
           // eslint-disable-next-line

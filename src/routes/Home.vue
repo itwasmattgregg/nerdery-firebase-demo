@@ -6,7 +6,6 @@
 </template>
 
 <script>
-import { db } from '../firebase'
 import Controls from '../components/Controls'
 import gameMap from '../components/Map'
 

@@ -2,8 +2,8 @@
 // Note how there's no template or styles in this component.
 
 // Helper functions to convert a percentage of canvas area to pixels.
-const percentWidthToPix = (percent, ctx) => Math.floor((ctx.canvas.width / 100) * percent)
-const percentHeightToPix = (percent, ctx) => Math.floor((ctx.canvas.height / 100) * percent)
+// const percentWidthToPix = (percent, ctx) => Math.floor((ctx.canvas.width / 100) * percent)
+// const percentHeightToPix = (percent, ctx) => Math.floor((ctx.canvas.height / 100) * percent)
 
 export default {
   name: 'DeliveryGuy',
@@ -23,8 +23,6 @@ export default {
 
   data () {
     return {
-      // We cache the dimensions of the previous
-      // render so that we can clear the area later.
       oldPoint: {
         x: null,
         y: null
@@ -39,7 +37,7 @@ export default {
       // Turn start / end percentages into x, y, width, height in pixels.
       const calculated = {
         x: this.x,
-        y: ctx.canvas.height - this.y,
+        y: ctx.canvas.height - this.y - 5,
       }
 
       return calculated
@@ -52,6 +50,7 @@ export default {
     if(!this.provider.context) return;
     const ctx = this.provider.context;
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.strokeRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
     // Calculate the new box. (Computed properties update on-demand.)
     const newBox = this.calculatedBox
