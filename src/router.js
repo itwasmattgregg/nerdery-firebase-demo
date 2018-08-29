@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import Home from './routes/Home.vue'
+import Game from './routes/Game.vue'
 
 Vue.use(Router)
 
@@ -11,6 +12,11 @@ const router = new Router({
       path: '/',
       name: 'home',
       component: Home,
+    },
+    {
+      path: '/game',
+      name: 'game',
+      component: Game,
     },
   ]
 })

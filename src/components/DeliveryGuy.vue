@@ -50,16 +50,13 @@ export default {
     if(!this.provider.context) return;
     const ctx = this.provider.context;
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    ctx.strokeRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
     // Calculate the new box. (Computed properties update on-demand.)
     const newBox = this.calculatedBox
 
     ctx.beginPath();
-    // Clear the old area from the previous render.
-
-    ctx.beginPath();
     ctx.fillRect(newBox.x,newBox.y,5,5);
+    ctx.fillText('JJ\'s delivery guy', newBox.x + 10, newBox.y);
 
     return true;
   }

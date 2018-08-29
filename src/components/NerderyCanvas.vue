@@ -1,5 +1,6 @@
 <template>
   <div class="nerdery-canvas-wrapper">
+    <canvas ref="background-canvas"></canvas>
     <canvas ref="nerdery-canvas"></canvas>
     <slot></slot>
   </div>
@@ -34,11 +35,33 @@ export default {
     // Resize the canvas to fit its parent's width.
     this.$refs['nerdery-canvas'].width = this.$refs['nerdery-canvas'].parentElement.clientWidth
     this.$refs['nerdery-canvas'].height = this.$refs['nerdery-canvas'].parentElement.clientHeight
-    
+
+    this.$refs['background-canvas'].width = this.$refs['background-canvas'].parentElement.clientWidth
+    this.$refs['background-canvas'].height = this.$refs['background-canvas'].parentElement.clientHeight
+
+    const ctx = this.$refs['background-canvas'].getContext('2d');
+    var img = new Image();
+    img.onload = function() {
+        ctx.drawImage(img, 0, 0);
+    }
+    img.src = "/nerdery-01.svg";
+    img.height = 100;
+    img.width = 300;
+
   }
 }
 </script>
 
 <style>
+  .nerdery-canvas-wrapper {
+    height: 700px;
+    position: relative;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 
 </style>

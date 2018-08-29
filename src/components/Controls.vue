@@ -21,9 +21,7 @@ export default {
   },
   methods:{
     moveTransaction(moveX, moveY) {
-      // const moveRef = this.$firestore.moves.doc()
       const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
-      
 
       db.runTransaction(transaction => {
         return transaction.get(this.$firestore.game).then(res => {
@@ -45,7 +43,7 @@ export default {
             },
             user: 'user1',
           })
-          navigator.vibrate(50);
+          // navigator.vibrate(50);
         })
         .catch(function(error) {
           // eslint-disable-next-line
@@ -76,25 +74,29 @@ export default {
   }
 
   .controls {
-    --content-width: 40vw;
+    --content-width: 95vw;
     --gutter: 10px;
     --columns: 3;
-    
+
     --row-size: calc(
       ( var(--content-width) - (var(--gutter) * (var(--columns) - 1))
       ) / var(--columns)
     );
-    
+
     display: grid;
 
     width: 100%;
     max-width: var(--content-width);
-    
+
     grid-template-columns: repeat(var(--columns), 1fr);
     grid-auto-rows: var(--row-size);
 
     grid-column-gap: var(--gutter);
     grid-row-gap: var(--gutter);
+
+    @media (min-width: 800px) {
+      --content-width: 40vw;
+    }
   }
 
   .move {

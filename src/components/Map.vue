@@ -1,6 +1,6 @@
 <template>
   <div class="map">
-    <nerdery-canvas width="100%" height="600">
+    <nerdery-canvas width="100%" height="1500">
       <delivery-guy
         :x="game.positionX"
         :y="game.positionY"
@@ -30,8 +30,8 @@ export default {
   methods: {
     reset() {
       this.$firestore.game.update({
-        positionX: 10,
-        positionY: 10,
+        positionX: 415,
+        positionY: 30,
       });
     },
   },
@@ -39,6 +39,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  
+
 </style>
 
