@@ -7,6 +7,7 @@
 </template>
 
 <script>
+import WebFont from 'webfontloader';
 export default {
   name: 'NerderyCanvas',
   data() {
@@ -39,7 +40,8 @@ export default {
     this.$refs['background-canvas'].width = this.$refs['background-canvas'].parentElement.clientWidth
     this.$refs['background-canvas'].height = this.$refs['background-canvas'].parentElement.clientHeight
 
-    const ctx = this.$refs['background-canvas'].getContext('2d');
+    const c = this.$refs['background-canvas'];
+    const ctx = c.getContext('2d');
     var img = new Image();
     img.onload = function() {
         ctx.drawImage(img, 0, 0);
@@ -47,6 +49,26 @@ export default {
     img.src = "/nerdery-01.svg";
     img.height = 100;
     img.width = 300;
+
+    function displayText() {
+      ctx.font="30px 'Press Start 2P'";
+      var gradient=ctx.createLinearGradient(0,0,c.width,0);
+      gradient.addColorStop("0","magenta");
+      gradient.addColorStop("0.5","blue");
+      gradient.addColorStop("1.0","red");
+      // Fill with gradient
+      ctx.fillStyle=gradient;
+      ctx.fillText('The Nerdery: Final Nom', 0, 70);
+    }
+
+    WebFont.load({
+      google: {
+        families: ['Press Start 2P']
+      },
+      active: function() {
+        displayText();
+      }
+    });
 
   }
 }

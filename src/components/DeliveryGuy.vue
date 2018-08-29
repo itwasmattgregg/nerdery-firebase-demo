@@ -56,7 +56,7 @@ export default {
 
     ctx.beginPath();
     ctx.fillRect(newBox.x,newBox.y,5,5);
-    ctx.fillText('JJ\'s delivery guy', newBox.x + 10, newBox.y);
+    ctx.fillText('JJ\'s delivery person', newBox.x + 10, newBox.y);
 
     return true;
   }

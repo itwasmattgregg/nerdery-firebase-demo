@@ -19,6 +19,11 @@ export default {
         game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
     }
   },
+  mounted() {
+    this.$firestore.game.onSnapshot(function(doc) {
+        console.log("Current data: ", doc.data());
+    });
+  },
   methods:{
     moveTransaction(moveX, moveY) {
       const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
@@ -41,7 +46,6 @@ export default {
               moveX,
               moveY,
             },
-            user: 'user1',
           })
           // navigator.vibrate(50);
         })
@@ -106,6 +110,7 @@ export default {
     border-radius: 5px;
     align-items: center;
     justify-content: center;
+    font-size: 16px;
 
     .arrow {
       width: 0;
