@@ -1,10 +1,10 @@
 <template>
   <div class="controls-container">
     <div class="controls">
-      <button class="move up" @click="goUp"><span class="arrow"></span></button>
-      <button class="move right" @click="goRight"><span class="arrow"></span></button>
-      <button class="move down" @click="goDown"><span class="arrow"></span></button>
-      <button class="move left" @click="goLeft"><span class="arrow"></span></button>
+      <button class="move up" :disabled="game.disabled" @click="goUp"><span class="arrow"></span></button>
+      <button class="move right" :disabled="game.disabled" @click="goRight"><span class="arrow"></span></button>
+      <button class="move down" :disabled="game.disabled" @click="goDown"><span class="arrow"></span></button>
+      <button class="move left" :disabled="game.disabled" @click="goLeft"><span class="arrow"></span></button>
     </div>
   </div>
 </template>
@@ -154,6 +154,14 @@ export default {
 
       .arrow {
         transform: rotate(135deg);
+      }
+    }
+    &:disabled,
+    &[disabled] {
+      background-color: gray;
+
+      & .arrow:after {
+        background-color: gray;
       }
     }
   }

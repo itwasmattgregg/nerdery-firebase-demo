@@ -7,7 +7,6 @@
       >
       </delivery-guy>
     </nerdery-canvas>
-    <button @click="reset">RESET</button>
   </div>
 </template>
 
@@ -27,18 +26,6 @@ export default {
         game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
     }
   },
-  methods: {
-    reset() {
-      this.$firestore.game.update({
-        positionX: 415,
-        positionY: 30,
-      });
-    },
-  },
 }
 </script>
-
-<style lang="scss" scoped>
-
-</style>
 

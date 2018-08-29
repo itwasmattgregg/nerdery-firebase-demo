@@ -55,6 +55,8 @@ export default {
 <style>
   .nerdery-canvas-wrapper {
     height: 700px;
+    width: 1000px;
+    margin: auto;
     position: relative;
   }
 
