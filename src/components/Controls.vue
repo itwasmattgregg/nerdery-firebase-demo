@@ -55,16 +55,20 @@ export default {
         });
       })
     },
-    goLeft() {
+    goLeft(e) {
+      e.preventDefault();
       this.moveTransaction(-1, 0)
     },
-    goRight() {
+    goRight(e) {
+      e.preventDefault();
       this.moveTransaction(1, 0)
     },
-    goUp() {
+    goUp(e) {
+      e.preventDefault();
       this.moveTransaction(0, 1)
     },
-    goDown() {
+    goDown(e) {
+      e.preventDefault();
       this.moveTransaction(0, -1)
     }
   }
