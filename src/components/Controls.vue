@@ -1,5 +1,6 @@
 <template>
   <div class="controls-container">
+    {{conclusion}}
     <div class="controls">
       <button class="move up" :disabled="game.disabled" @click="goUp"><span class="arrow"></span></button>
       <button class="move right" :disabled="game.disabled" @click="goRight"><span class="arrow"></span></button>
@@ -19,13 +20,41 @@ export default {
         game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
     }
   },
+  computed: {
+    conclusion: function() {
+      if(this.game.conclusion === 'win') {
+        return 'You win at all the things!! Nerds everywhere commend your bravery and button mashing prowess! But that might just be their delicious sandwich talking.'
+      } else if(this.game.conclusion === 'lose') {
+        return 'wa wa. You lost. The Nerds go hungry and you go to jail because you went somewhere you weren\'t supposed to go.'
+      } else {
+        return '';
+      }
+    }
+  },
   mounted() {
     this.$firestore.game.onSnapshot(function(doc) {
-        console.log("Current data: ", doc.data());
+        if(doc.data.disabled) {
+          navigator.vibrate(100);
+        }
+    });
+    window.addEventListener('keyup', (event) => {
+        // If down arrow was pressed...
+        if (event.keyCode === 40) {
+          this.goDown();
+        } else if (event.keyCode === 38) {
+          this.goUp();
+        } else if (event.keyCode === 37) {
+          this.goLeft();
+        } else if (event.keyCode === 39) {
+          this.goRight();
+        }
     });
   },
   methods:{
     moveTransaction(moveX, moveY) {
+      if (this.game.disabled) {
+        return;
+      }
       const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
 
       db.runTransaction(transaction => {
@@ -47,7 +76,6 @@ export default {
               moveY,
             },
           })
-          // navigator.vibrate(50);
         })
         .catch(function(error) {
           // eslint-disable-next-line
@@ -56,21 +84,26 @@ export default {
       })
     },
     goLeft(e) {
-      e.preventDefault();
+      this.preventDoubleTap(e);
       this.moveTransaction(-1, 0)
     },
     goRight(e) {
-      e.preventDefault();
+      this.preventDoubleTap(e);
       this.moveTransaction(1, 0)
     },
     goUp(e) {
-      e.preventDefault();
+      this.preventDoubleTap(e);
       this.moveTransaction(0, 1)
     },
     goDown(e) {
-      e.preventDefault();
+      this.preventDoubleTap(e);
       this.moveTransaction(0, -1)
-    }
+    },
+    preventDoubleTap(e) {
+      if(e) {
+        e.preventDefault();
+      }
+    },
   }
 }
 </script>
@@ -79,6 +112,7 @@ export default {
   .controls-container {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .controls {

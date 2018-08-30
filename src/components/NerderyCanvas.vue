@@ -59,6 +59,11 @@ export default {
       // Fill with gradient
       ctx.fillStyle=gradient;
       ctx.fillText('The Nerdery: Final Nom', 0, 70);
+      ctx.font="15px 'Press Start 2P'";
+      ctx.fillStyle='black';
+      ctx.fillText('Help the nerds get their Jimmy Johns!', 50, 100);
+      ctx.font="12px 'Press Start 2P'";
+      ctx.fillText('But don\'t go trying to sneak into production areas', 25, 120);
     }
 
     WebFont.load({
@@ -69,6 +74,29 @@ export default {
         displayText();
       }
     });
+
+    // //Current position
+    // function writeMessage(canvas, message) {
+    //   var context = canvas.getContext('2d');
+    //   context.clearRect(0, 0, canvas.width, canvas.height);
+    //   context.font = '18pt Calibri';
+    //   context.fillStyle = 'black';
+    //   context.fillText(message, 10, 25);
+    // }
+    // function getMousePos(canvas, evt) {
+    //   var rect = canvas.getBoundingClientRect();
+    //   return {
+    //     x: evt.clientX - rect.left,
+    //     y: evt.clientY - rect.top
+    //   };
+    // }
+    // const nc = this.$refs['nerdery-canvas'];
+
+    // nc.addEventListener('mousemove', function(evt) {
+    //   var mousePos = getMousePos(nc, evt);
+    //   var message = 'Mouse position: ' + mousePos.x + ',' + (700 - mousePos.y);
+    //   writeMessage(nc, message);
+    // }, false);
 
   }
 }
