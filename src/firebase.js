@@ -10,6 +10,7 @@ const firebaseApp = Firebase.initializeApp({
   messagingSenderId: "869358593081",
 });
 
+export const rtdb = firebaseApp.database();
 export const db = firebaseApp.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);

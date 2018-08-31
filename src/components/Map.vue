@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import { db } from '../firebase'
+import { rtdb } from '../firebase'
 import NerderyCanvas from '../components/NerderyCanvas'
 import DeliveryGuy from '../components/DeliveryGuy'
 
@@ -21,11 +21,22 @@ export default {
     NerderyCanvas,
     DeliveryGuy,
   },
-  firestore: function() {
-    return {
-        game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
+  data() {
+    return  {
+      game: {}
     }
   },
+  created() {
+    const game = rtdb.ref('game')
+    game.on('value', (snapshot) => {
+      this.game = snapshot.val();
+    });
+  },
+  // firestore: function() {
+  //   return {
+  //       game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
+  //   }
+  // },
 }
 </script>
 

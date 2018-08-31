@@ -11,13 +11,15 @@
 </template>
 
 <script>
-import { db } from '../firebase'
+import { rtdb } from '../firebase'
 
 export default {
   name: 'Controls',
-  firestore: function() {
-    return {
-        game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
+  data() {
+    return  {
+      game: {},
+      personalMovesRef: null,
+      presenceRef: null,
     }
   },
   computed: {
@@ -31,57 +33,57 @@ export default {
       }
     }
   },
+  created() {
+    const game = rtdb.ref('game')
+    game.on('value', (snapshot) => {
+      this.game = snapshot.val()
+    })
+  },
   mounted() {
-    this.$firestore.game.onSnapshot(function(doc) {
-        if(doc.data.disabled) {
-          navigator.vibrate(100);
-        }
-    });
     window.addEventListener('keyup', (event) => {
-        // If down arrow was pressed...
-        if (event.keyCode === 40) {
-          this.goDown();
-        } else if (event.keyCode === 38) {
-          this.goUp();
-        } else if (event.keyCode === 37) {
-          this.goLeft();
-        } else if (event.keyCode === 39) {
-          this.goRight();
+      // If down arrow was pressed...
+      if (event.keyCode === 40) {
+        this.goDown();
+      } else if (event.keyCode === 38) {
+        this.goUp();
+      } else if (event.keyCode === 37) {
+        this.goLeft();
+      } else if (event.keyCode === 39) {
+        this.goRight();
+      }
+    });
+    rtdb.ref('.info/connected').on('value', (snapshot) => {
+        // If we're not currently connected, don't do anything.
+        if (snapshot.val() == false) {
+            return;
+        } else {
+          this.presenceRef = rtdb.ref('loggedOnUsers').push()
+          this.presenceRef.set({ presence: true })
         }
     });
+    window.onbeforeunload = () => {
+      this.presenceRef.set({})
+    }
+  },
+  beforeDestroy() {
+    this.presenceRef.set({})
   },
   methods:{
     moveTransaction(moveX, moveY) {
       if (this.game.disabled) {
         return;
       }
-      const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
 
-      db.runTransaction(transaction => {
-        return transaction.get(this.$firestore.game).then(res => {
-          if(!res.exists) {
-            throw 'Doc does not exist!'
-          }
+      if (!this.personalMovesRef) {
+        this.personalMovesRef = rtdb.ref('moves').push()
+      }
 
-          const newXPosition = res.data().positionX + moveX
-          const newYPosition = res.data().positionY + moveY
-
-          transaction.update(this.$firestore.game, {
-            positionX: newXPosition,
-            positionY: newYPosition,
-          })
-          transaction.set(moveRef, {
-            move: {
-              moveX,
-              moveY,
-            },
-          })
-        })
-        .catch(function(error) {
-          // eslint-disable-next-line
-          console.log("Transaction failed: ", error);
-        });
+      const newMoveRef = this.personalMovesRef.push()
+      newMoveRef.update({
+          x: moveX,
+          y: moveY,
       })
+
     },
     goLeft(e) {
       this.preventDoubleTap(e);
@@ -199,6 +201,11 @@ export default {
         transform: rotate(135deg);
       }
     }
+
+    &:active {
+      box-shadow: inset 0 0 3px 1px rgba(0,0,0,0.3);
+    }
+
     &:disabled,
     &[disabled] {
       background-color: gray;
@@ -207,6 +214,74 @@ export default {
         background-color: gray;
       }
     }
+  }
+  .cbutton--effect-stana .cbutton__helper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -40px 0 0 -40px;
+    width: 80px;
+    height: 80px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cbutton--effect-stana line {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .cbutton--box-color-7 line {
+    stroke: #0077ff;
+  }
+
+  .cbutton--box-color-8 line {
+    stroke: #7bff00;
+  }
+
+  .cbutton--box-color-9 line {
+    stroke: #fff;
+  }
+
+  .clip-ring {
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%;
+  }
+
+  .cbutton--effect-stana.cbutton--click .cbutton__helper {
+    -webkit-animation: anim-effect-stana 0.4s ease-in forwards;
+    animation: anim-effect-stana 0.4s ease-in forwards;
+  }
+
+  @-webkit-keyframes anim-effect-stana {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+
+      -webkit-animation-timing: ease-out;
+      animation-timing: ease-out;
+    }
+  }
+
+  @keyframes anim-effect-stana {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+
+      -webkit-animation-timing: ease-out;
+      animation-timing: ease-out;
+    }
+  }
+
+  .cbutton--effect-stana.cbutton--click .clip-ring {
+    -webkit-transition: -webkit-transform 0.4s ease-in-out;
+      transition: transform 0.4s ease-in-out;
+    -webkit-transform: scale3d(3, 3, 1);
+    transform: scale3d(3, 3, 1);
   }
 </style>
 
