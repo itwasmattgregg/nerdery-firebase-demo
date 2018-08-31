@@ -1,23 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Generator: Adobe Illustrator 22.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 viewBox="0 0 3042 2227" style="enable-background:new 0 0 3042 2227;" xml:space="preserve">
-<style type="text/css">
-	.st0{fill:#930000;stroke:#979797;}
-	.st1{fill:#FFFFFF;stroke:#979797;}
-	.st2{fill:#930000;stroke:#979797;stroke-width:1.1427;}
-	.st3{fill:none;stroke:#979797;}
-	.st4{fill:#D8D8D8;stroke:#979797;}
-	.st5{fill:#009600;stroke:#979797;}
-</style>
-<path class="st0" d="M71.8,763.1v219.1l-42.3,55.4H1v834.5h28.5v176.5h42.3v36.6l43.6,52.7h29.1v49.2H294v39.1h579.6v-39.1L917,2138
-	h347.8l40.1,49.2v39.1h429.8v-39.1l43.4-49.2h344.3l45.9,49.2v39.1h583.1v-39.1h143.1V2138h28.9l42.3-52.7v-36.6h44.4v-176.5h30.9
-	v-834.5h-30.9l-44.4-55.4v-408l44.4-57.1h30.9V1.4h-828.1V870L1858,1299.2h-673.2L829.8,870V763.1H71.8z"/>
-<path class="st1" d="M1040.6,1605.6v-136.4l141.9-171.2l337.5,0.4v311.5h144.7v69.2h-36v448.8h-146.6v95.1l0.1,3.5h-177.2v-39.1
-	l-40.1-49.1l42.1-50v-174.5h-182.4v-73.7h91.2v-163.3H981.1l-50.2,58.6h-66.4v-58.6l66.4-71h108.5h216.2"/>
-<path class="st2" d="M1515,1675v185.9h-222.7V1675H1515z"/>
-<ellipse class="st3" cx="1435.5" cy="2047" rx="10.5" ry="10"/>
-<path class="st4" d="M1450,2090c-35.9,0-65-29.1-65-65c0-35.9,29.1-65,65-65s65,29.1,65,65l0,0C1515,2060.9,1485.9,2090,1450,2090z
-	 M1450.5,2070c24.6,0,44.5-19.9,44.5-44.5s-19.9-44.5-44.5-44.5s-44.5,19.9-44.5,44.5S1425.9,2070,1450.5,2070L1450.5,2070z"/>
-<path class="st5" d="M1213.3,1297.9H1406v119h-192.7V1297.9z"/>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3041 2226.1">
+  <title>nerdery-01</title>
+  <path d="M71.8,763.1V982.2l-42.3,55.4H1v834.5H29.5v176.5H71.8v36.6l43.6,52.7h29.1v49.2H294v39.1H873.6v-39.1L917,2138h347.8l40.1,49.2v39.1h429.8v-39.1l43.4-49.2h344.3l45.9,49.2v39.1h583.1v-39.1h143.1V2138h28.9l42.3-52.7v-36.6h44.4V1872.2H3041V1037.7h-30.9l-44.4-55.4v-408l44.4-57.1H3041V1.4H2212.9V870L1858,1299.2H1184.8L829.8,870V763.1Z" transform="translate(-0.5 -0.9)" style="fill: #930000;stroke: #979797"/>
+  <path d="M1040.6,1605.6V1469.2L1182.5,1298l337.5.4v311.5h144.7v69.2h-36v448.8H1482.1V2223l.1,3.5H1305v-39.1l-40.1-49.1,42.1-50V1913.8H1124.6v-73.7h91.2V1676.8H981.1l-50.2,58.6H864.5v-58.6l66.4-71h324.7" transform="translate(-0.5 -0.9)" style="fill: #fff;stroke: #979797"/>
+  <path d="M1515,1675v185.9H1292.3V1675Z" transform="translate(-0.5 -0.9)" style="fill: #930000;stroke: #979797;stroke-width: 1.142699956893921px"/>
+  <ellipse cx="1435" cy="2046.1" rx="10.5" ry="10" style="fill: none;stroke: #979797"/>
+  <path d="M1450,2090a65,65,0,1,1,65-65h0A65,65,0,0,1,1450,2090Zm.5-20a44.5,44.5,0,1,0-44.5-44.5,44.47,44.47,0,0,0,44.5,44.5Z" transform="translate(-0.5 -0.9)" style="fill: #d8d8d8;stroke: #979797"/>
+  <path d="M1213.3,1297.9H1406v119H1213.3Z" transform="translate(-0.5 -0.9)" style="fill: #0b9cff;stroke: #979797"/>
 </svg>
