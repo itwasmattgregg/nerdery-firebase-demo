@@ -32,11 +32,6 @@ export default {
       this.game = snapshot.val();
     });
   },
-  // firestore: function() {
-  //   return {
-  //       game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
-  //   }
-  // },
 }
 </script>
 

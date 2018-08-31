@@ -41,26 +41,24 @@ export default {
   },
   mounted() {
     window.addEventListener('keyup', (event) => {
-      // If down arrow was pressed...
       if (event.keyCode === 40) {
-        this.goDown();
+        this.goDown()
       } else if (event.keyCode === 38) {
-        this.goUp();
+        this.goUp()
       } else if (event.keyCode === 37) {
-        this.goLeft();
+        this.goLeft()
       } else if (event.keyCode === 39) {
-        this.goRight();
+        this.goRight()
       }
-    });
+    })
     rtdb.ref('.info/connected').on('value', (snapshot) => {
-        // If we're not currently connected, don't do anything.
         if (snapshot.val() == false) {
             return;
         } else {
           this.presenceRef = rtdb.ref('loggedOnUsers').push()
           this.presenceRef.set({ presence: true })
         }
-    });
+    })
     window.onbeforeunload = () => {
       this.presenceRef.set({})
     }
