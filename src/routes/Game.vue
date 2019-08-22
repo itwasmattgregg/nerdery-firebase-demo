@@ -3,13 +3,15 @@
     <gameMap></gameMap>
     <button class="enable-button" @click="toggleDisable">{{game.disabled ? 'ENABLE' : 'DISABLE'}}</button>
     <button class="reset-button" :class="{fixed: isWin || lost}" @click="reset">RESET</button>
+    Total Players: {{numPlayers}}
+    Total Moves: {{totalMoves}}
     <win v-if="isWin"></win>
     <lost v-if="lost"></lost>
   </div>
 </template>
 
 <script>
-import { db } from '../firebase'
+import { rtdb } from '../firebase'
 import GameMap from '../components/Map'
 import Win from '../components/Win'
 import Lost from '../components/Lost'
@@ -17,15 +19,48 @@ import inside from 'point-in-polygon'
 
 export default {
   name: 'Game',
+  data() {
+    return  {
+      game: {
+        positionX: this.startX,
+        positionY: this.startY
+      },
+      startX: 405,
+      startY: 30,
+      changeX: 0,
+      changeY: 0,
+      numPlayers: 0,
+      totalMoves: 0,
+    }
+  },
   components: {
     GameMap,
     Win,
     Lost,
   },
-  firestore: function() {
-    return {
-        game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
-    }
+  created() {
+    const gameRef = rtdb.ref('game')
+    gameRef.on('value', (snapshot) => {
+      this.game = snapshot.val();
+    });
+    const movesRef = rtdb.ref('moves');
+    movesRef.on('child_added', (data) => {
+      rtdb.ref('moves/' + data.key).on('child_added', data => {
+        this.changeX = this.changeX + data.val().x
+        this.changeY = this.changeY + data.val().y
+        this.totalMoves++
+
+        gameRef.update({
+          positionX: this.startX + this.changeX,
+          positionY: this.startY + this.changeY,
+        })
+      })
+    });
+
+    const playersRef = rtdb.ref('loggedOnUsers')
+    playersRef.on('child_added', () => { this.numPlayers++ })
+    playersRef.on('child_removed', () => { this.numPlayers-- })
+
   },
   computed: {
     isWin: function () {
@@ -45,9 +80,9 @@ export default {
 
       if (result) {
         this.disable()
-        this.$firestore.game.update({
+        rtdb.ref('game').update({
           conclusion: 'win',
-        })
+        });
       }
       return result
     },
@@ -65,28 +100,32 @@ export default {
 
       if (result) {
         this.disable()
-        this.$firestore.game.update({
+        rtdb.ref('game').update({
           conclusion: 'lose',
-        })
+        });
       }
       return result
     },
   },
   methods: {
     reset() {
-      this.$firestore.game.update({
-        positionX: 405,
-        positionY: 30,
-        conclusion: null,
-      })
+      rtdb.ref('moves').set({});
+      this.changeX = 0
+      this.changeY = 0
+      this.totalMoves = 0
+      rtdb.ref('game').set({
+        positionX: this.startX,
+        positionY: this.startY,
+        disabled: true,
+      });
     },
     toggleDisable() {
-      this.disable(!this.game.disabled);
+      this.disable(!this.game.disabled)
     },
     disable(setTo = true) {
-      this.$firestore.game.update({
+      rtdb.ref('game').update({
         disabled: setTo,
-      })
+      });
     }
   },
 }

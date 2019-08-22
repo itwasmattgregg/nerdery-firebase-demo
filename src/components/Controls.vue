@@ -2,7 +2,24 @@
   <div class="controls-container">
     {{conclusion}}
     <div class="controls">
-      <button class="move up" :disabled="game.disabled" @click="goUp"><span class="arrow"></span></button>
+      <button class="move up cbutton cbutton--complex cbutton--box cbutton--box-color-7 cbutton--effect-stana" :disabled="game.disabled" @click="goUp">
+        <span class="arrow"></span>
+        <span class="cbutton__helper">
+          <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <clipPath id="clip_shape_1">
+              <path class="clip-ring" d="M50,24.188c-14.255,0-25.812,11.557-25.812,25.812 c0,14.255,11.557,25.812,25.812,25.812c14.255 0,25.812-11.558,25.812-25.812C75.812,35.745,64.255,24.188,50,24.188z M50,64.75 c-8.146,0-14.749-6.604-14.749-14.75c0-8.146,6.603-14.749,14.749-14.749c8.146,0,14.75,6.603,14.75,14.749 C64.75,58.146,58.146,64.75,50,64.75z"/>
+            </clipPath>
+            <g clip-path="url(#clip_shape_1)">
+              <line x1="50" y1="89.75" x2="50" y2="75.75"/>
+              <line x1="84.844" y1="70.132" x2="72.191" y2="62.828"/>
+              <line x1="84.844" y1="29.956" x2="72.193" y2="37.259"/>
+              <line x1="50" y1="9.25" x2="50" y2="24.25"/>
+              <line x1="15.243" y1="70.132" x2="27.894" y2="62.829"/>
+              <line x1="15.243" y1="29.956" x2="27.893" y2="37.258"/>
+            </g>
+          </svg><!-- there should be a better way to do this without repeating SVG information -->
+        </span>
+      </button>
       <button class="move right" :disabled="game.disabled" @click="goRight"><span class="arrow"></span></button>
       <button class="move down" :disabled="game.disabled" @click="goDown"><span class="arrow"></span></button>
       <button class="move left" :disabled="game.disabled" @click="goLeft"><span class="arrow"></span></button>
@@ -11,13 +28,15 @@
 </template>
 
 <script>
-import { db } from '../firebase'
+import { rtdb } from '../firebase'
 
 export default {
   name: 'Controls',
-  firestore: function() {
-    return {
-        game: db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0'),
+  data() {
+    return  {
+      game: {},
+      personalMovesRef: null,
+      presenceRef: null,
     }
   },
   computed: {
@@ -31,57 +50,55 @@ export default {
       }
     }
   },
+  created() {
+    const game = rtdb.ref('game')
+    game.on('value', (snapshot) => {
+      this.game = snapshot.val()
+    })
+  },
   mounted() {
-    this.$firestore.game.onSnapshot(function(doc) {
-        if(doc.data.disabled) {
-          navigator.vibrate(100);
-        }
-    });
     window.addEventListener('keyup', (event) => {
-        // If down arrow was pressed...
-        if (event.keyCode === 40) {
-          this.goDown();
-        } else if (event.keyCode === 38) {
-          this.goUp();
-        } else if (event.keyCode === 37) {
-          this.goLeft();
-        } else if (event.keyCode === 39) {
-          this.goRight();
+      if (event.keyCode === 40) {
+        this.goDown()
+      } else if (event.keyCode === 38) {
+        this.goUp()
+      } else if (event.keyCode === 37) {
+        this.goLeft()
+      } else if (event.keyCode === 39) {
+        this.goRight()
+      }
+    })
+    rtdb.ref('.info/connected').on('value', (snapshot) => {
+        if (snapshot.val() == false) {
+            return;
+        } else {
+          this.presenceRef = rtdb.ref('loggedOnUsers').push()
+          this.presenceRef.set({ presence: true })
         }
-    });
+    })
+    window.onbeforeunload = () => {
+      this.presenceRef.set({})
+    }
+  },
+  beforeDestroy() {
+    this.presenceRef.set({})
   },
   methods:{
     moveTransaction(moveX, moveY) {
       if (this.game.disabled) {
         return;
       }
-      const moveRef = db.collection('games').doc('zXHSOpiIn5Db5F0KV4C0').collection('moves').doc();
 
-      db.runTransaction(transaction => {
-        return transaction.get(this.$firestore.game).then(res => {
-          if(!res.exists) {
-            throw 'Doc does not exist!'
-          }
+      if (!this.personalMovesRef) {
+        this.personalMovesRef = rtdb.ref('moves').push()
+      }
 
-          const newXPosition = res.data().positionX + moveX
-          const newYPosition = res.data().positionY + moveY
-
-          transaction.update(this.$firestore.game, {
-            positionX: newXPosition,
-            positionY: newYPosition,
-          })
-          transaction.set(moveRef, {
-            move: {
-              moveX,
-              moveY,
-            },
-          })
-        })
-        .catch(function(error) {
-          // eslint-disable-next-line
-          console.log("Transaction failed: ", error);
-        });
+      const newMoveRef = this.personalMovesRef.push()
+      newMoveRef.update({
+          x: moveX,
+          y: moveY,
       })
+
     },
     goLeft(e) {
       this.preventDoubleTap(e);
@@ -149,6 +166,7 @@ export default {
     align-items: center;
     justify-content: center;
     font-size: 16px;
+    position: relative;
 
     .arrow {
       width: 0;
@@ -199,6 +217,11 @@ export default {
         transform: rotate(135deg);
       }
     }
+
+    &:active {
+      box-shadow: inset 0 0 3px 1px rgba(0,0,0,0.3);
+    }
+
     &:disabled,
     &[disabled] {
       background-color: gray;
@@ -207,6 +230,61 @@ export default {
         background-color: gray;
       }
     }
+  }
+  .cbutton--effect-stana .cbutton__helper {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cbutton--effect-stana line {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .clip-ring {
+      -webkit-transform-origin: 50% 50%;
+      transform-origin: 50% 50%;
+  }
+
+  .cbutton--effect-stana.cbutton--click .cbutton__helper {
+    -webkit-animation: anim-effect-stana 0.4s ease-in forwards;
+    animation: anim-effect-stana 0.4s ease-in forwards;
+  }
+
+  @-webkit-keyframes anim-effect-stana {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+
+      -webkit-animation-timing: ease-out;
+      animation-timing: ease-out;
+    }
+  }
+
+  @keyframes anim-effect-stana {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+
+      -webkit-animation-timing: ease-out;
+      animation-timing: ease-out;
+    }
+  }
+
+  .cbutton--effect-stana.cbutton--click .clip-ring {
+    -webkit-transition: -webkit-transform 0.4s ease-in-out;
+      transition: transform 0.4s ease-in-out;
+    -webkit-transform: scale3d(3, 3, 1);
+    transform: scale3d(3, 3, 1);
   }
 </style>
 
